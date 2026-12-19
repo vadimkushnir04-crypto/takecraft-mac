@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takecraft — AI video editing for Mac</title>
+<meta name="description" content="Edit interviews, podcasts and talking-head videos on your Mac. Choose the best takes, restore a line and export MP4 or Premiere XML.">
+<meta name="theme-color" content="#f8f5ed">
+<link rel="icon" href="Takecraft.png">
+<style>
+:root{--ink:#262522;--paper:#f8f5ed;--clay:#ab492e;--accent:#c76243;--muted:#625e55;--line:#d7d0c3;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.014em}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--clay)}
+.wrap{width:min(88%,1216px);margin:auto}nav,header,footer,.brand,.actions,.primary,.option,.book,.notes{display:flex;align-items:center}
+header,footer{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-size:23px;font-weight:660;letter-spacing:-1px;text-decoration:none}
+.brand img{width:37px;height:37px}
+nav{gap:clamp(20px,3vw,44px);font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1,h2,p,figure,blockquote{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance;letter-spacing:-.052em;line-height:1.04}
+h1{font-size:clamp(45px,4.79vw,67px);margin-bottom:26px}
+em{color:var(--clay)}
+.hero{display:grid;grid-template-columns:47% 50%;gap:3%;align-items:center;padding:clamp(52px,6.6vw,104px) 0}
+.intro{color:#544f47;max-width:28em;text-wrap:pretty;font-size:clamp(17px,1.35vw,20px)}
+.actions{flex-wrap:wrap;gap:14px 23px;margin:32px 0 11px;font-size:15px}
+.primary{border-radius:14px;min-height:54px;padding:12px 24px;gap:12px;background:var(--ink);color:#fffdf9;font-weight:570;letter-spacing:-.015em;font-size:17px;text-decoration:none;transition:background .22s}
+.primary:hover{background:var(--clay);color:white}
+.primary svg{width:20px;height:20px}
+small,.small{font-size:14px;color:var(--muted)}
+.frames{position:relative;overflow:hidden;border-radius:20px;background:#e6d9bf;aspect-ratio:16/9;isolation:isolate}
+.frames img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.frames img.on{opacity:1}
+figcaption{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
+.option{background:#eae5da;border-radius:100px;padding:4px;gap:0}
+.option button{padding:7px 15px;min-height:35px;border-radius:60px;font-size:14px}
+.option [aria-pressed=true]{background:#fffdf8;box-shadow:0 1px 5px #31241516}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #99472b;outline-offset:3px}
+section+section,footer{border-top:1px solid var(--line);padding:clamp(44px,5.4vw,85px) 0}
+h2{font-size:clamp(36px,3.8vw,56px)}
+.book{justify-content:space-between;margin-bottom:32px;gap:20px}
+.demo{background:#262724;border-radius:24px;display:grid;grid-template-columns:36% 1fr;gap:6%;padding:clamp(28px,4vw,64px);color:var(--paper)}
+.demo .caption{color:#d7d0c3;font-size:14px;display:block;margin-bottom:16px}
+blockquote{font-family:var(--serif);font-size:clamp(25px,2.1vw,32px);line-height:1.25;letter-spacing:-.026em}
+.phrase{font-size:clamp(19px,1.8vw,25px);line-height:1.44;min-height:3em;letter-spacing:-.025em}
+.cut{color:#ffb59b;text-decoration:line-through;text-decoration-thickness:1px}
+.result .cut{display:none}
+.notes{justify-content:space-between;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.demo button{border:1px solid #928e81;padding:8px 16px;border-radius:10px;font-size:15px}
+.demo button:hover{background:#48483f}.demo button:focus-visible{outline-color:#ffc4ac}
+.stage{display:flex;gap:4px;margin:18px 0 5px}
+.stage span{position:relative;display:block;height:56px;border-radius:5px;background:#92a491;overflow:hidden;transition:flex-basis .5s}
+.stage svg{width:100%;height:100%;display:block}
+.stage .extra{background:#dc876a;flex-basis:37%}.stage .chunk{flex-basis:33%}.stage .last{flex-basis:30%;background:#dfbf89}
+.result .stage .extra{flex-basis:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:42px}
+h3{font-weight:590;font-size:21px;letter-spacing:-.035em;margin:0 0 10px}
+.cols p,details p,.fine{color:var(--muted);max-width:60ch;text-wrap:pretty}
+.measure{display:grid;align-items:center;gap:22px 8%;grid-template-columns:1fr 1fr;margin-top:38px;padding-top:32px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.measure h3{margin:0 0 12px;font:400 clamp(27px,2.4vw,36px)/1.07 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+.measure p{font-size:16px;line-height:1.55;color:var(--muted);text-wrap:pretty;max-width:49ch}
+.measure small{grid-column:1/-1;line-height:1.45;text-wrap:pretty;max-width:108ch}
+.count,.count div,.meter div{display:flex;align-items:center}
+.count{flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:15px;font-weight:550}
+.count div{gap:2px;background:#eae5da;border-radius:28px;padding:3px}
+.count button{min-width:42px;min-height:40px;border-radius:24px}
+.count button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.delta{font:italic clamp(25px,2.6vw,36px)/1.1 var(--serif);letter-spacing:-.035em;color:var(--clay)}
+#counts{font-style:normal;color:var(--ink);font-size:1.29em}
+.meter{margin-top:16px}
+.meter div{font-size:15px;justify-content:space-between;margin-bottom:6px}
+.meter i{display:block;border-radius:8px;height:11px;width:51.2195%;background:#c9bdab;transition:width .4s}
+#compact{width:15.122%;background:var(--clay)}
+@media(max-width:840px){.measure{grid-template-columns:1fr;gap:24px}.measure small{font-size:13px}}
+.num{font:italic 24px var(--serif);display:block;color:var(--clay);margin-bottom:18px}
+.faq{display:grid;grid-template-columns:1fr 1.65fr;gap:6%}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{font-size:19px;padding:20px 34px 20px 0;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:5px;font-size:24px;top:15px}details[open] summary::after{content:"−"}
+details p{padding:0 0 22px}
+footer{padding:26px 0 40px;gap:16px;flex-wrap:wrap;font-size:15px}
+@media(min-width:1051px){.hero figure{transform:translateY(8px)}}
+@media(max-width:1050px){.wrap{width:91%}.hero{grid-template-columns:49% 49%;gap:2%}.book{flex-wrap:wrap}figcaption{flex-wrap:wrap}h1{font-size:5.12vw}.option button{padding:7px 11px}figcaption .small{display:none}.frames{aspect-ratio:16/9}.frames img{object-fit:contain;background:#e8e4da}.actions{gap:12px}.primary{padding:11px 18px;font-size:16px}}
+@media(max-width:840px){.wrap{width:min(89%,660px)}.hero,.demo,.faq,.cols{grid-template-columns:1fr;gap:33px}.hero{padding:44px 0}h1{font-size:clamp(34px,10vw,68px);margin-bottom:20px}header{padding:18px 0}.brand{font-size:22px}.brand img{width:32px;height:32px}.intro{font-size:18px}.frames{aspect-ratio:16/9}figcaption .small{display:block}.cols{margin-top:32px;gap:25px}.num{display:inline-block;margin:0 10px 0 0;font-size:20px}.actions{margin-top:25px;gap:14px 18px}.book{margin-bottom:24px}.demo{padding:25px;gap:28px}.phrase{min-height:0}nav a.hide{display:none}.demo .caption{margin-bottom:10px}}
+@media(max-width:500px){nav{gap:14px;font-size:14px}.book a{font-size:15px}.small,small{font-size:13px}.actions a:not(.primary){display:none}.actions .primary{width:100%;justify-content:center}figcaption{margin-top:12px}figcaption .small{display:none}.demo{border-radius:18px;padding:22px}.wrap{width:89%}footer{justify-content:flex-start}.faq{gap:26px}.book{gap:14px}}
+@media(max-width:365px){nav .repo{display:none}h1{font-size:9.9vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+html[lang=en] .ru,html[lang=ru] .en{display:none!important}
+.languages{display:flex;align-items:center;gap:2px;padding:3px;border-radius:20px;background:#eae5da}
+.languages a{text-decoration:none;letter-spacing:0;font:600 13px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:34px;min-width:42px;border-radius:18px;display:grid;place-items:center}
+.languages a:hover{text-decoration:none;background:#f3eee3}
+html[lang=en] .languages .choose-en,html[lang=ru] .languages .choose-ru{background:var(--ink);color:var(--paper)}
+.demo .caption{line-height:1.35}
+.option button{min-height:39px}
+@media(max-width:600px){nav .repo{display:none}}
+@media(max-width:430px){nav .install{display:none}header{gap:10px}.languages a{min-width:38px}}
+#tour .book{margin-bottom:14px}#tour .fine{max-width:none}.tour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 4%;margin-top:32px}.tour h3{margin:21px 0 7px}.tour p{color:var(--muted);max-width:57ch}.screen{position:relative;display:block;width:100%;padding:0;background:#171717;border:0;border-radius:14px;cursor:zoom-in;overflow:hidden;box-shadow:0 12px 24px -13px #32170477}.screen img{width:100%;height:auto;display:block;aspect-ratio:1.6;object-fit:contain}.screen span{position:absolute;bottom:10px;right:10px;background:#232220df;font-size:21px;padding:3px 9px;border-radius:8px;color:white}.screen:hover span{background:var(--clay)}
+#zoom{padding:0;max-width:96vw;max-height:96vh;overflow:hidden;border:0;border-radius:12px;background:#101010}#zoom::backdrop{background:#12110eee}#zoom img{display:block;max-width:96vw;max-height:95vh;cursor:zoom-out;object-fit:contain}#zoom button{position:absolute;right:8px;top:8px;color:white;background:#292929df;width:40px;height:40px;border-radius:50%;font-size:24px;cursor:pointer;border:1px solid #fff4}
+@media(max-width:740px){.tour{grid-template-columns:1fr;gap:30px}}
+</style>
+<script>
+const languageKey='takecraft.language'
+const validLanguage=lang=>lang==='en'||lang==='ru'
+const requested=new URL(location.href).searchParams.get('lang')
+let saved
+try{saved=localStorage.getItem(languageKey)}catch{}
+const browserLanguage=(navigator.languages?.[0]||navigator.language||'en').split(/[-_]/)[0].toLowerCase()
+const root=document.documentElement
+root.lang=validLanguage(requested)?requested:validLanguage(saved)?saved:browserLanguage==='ru'?'ru':'en'
+</script>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+<a class="brand" href="#top"><img width="37" height="37" alt="" src="Takecraft.png">Takecraft</a>
+<nav aria-label="Navigation" data-ru-label="Разделы"><a class="hide" href="#tour"><span class="en" lang="en">How it works</span><span class="ru" lang="ru">Как работает</span></a><a class="install" href="#install"><span class="en" lang="en">Install</span><span class="ru" lang="ru">Установка</span></a><a class="hide" href="#faq"><span class="en" lang="en">FAQ</span><span class="ru" lang="ru">Вопросы</span></a><a class="repo" href="https://github.com/vadimkushnir04-crypto/takecraft-mac">GitHub ↗</a><div class="languages" role="group" aria-label="Language" data-ru-label="Язык"><a class="choose-en" href="?lang=en" lang="en" hreflang="en" aria-label="English">EN</a><a class="choose-ru" href="?lang=ru" lang="ru" hreflang="ru" aria-label="Русский">RU</a></div></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<h1><span class="en" lang="en">AI edits.</span><span class="ru" lang="ru">ИИ монтирует.</span><br><em><span class="en" lang="en">You decide.</span><span class="ru" lang="ru">Вы решаете.</span></em></h1>
+<p class="intro"><span class="ru" lang="ru">Из длинной записи — в выпуск и шортсы. Нейросеть выбирает удачные дубли, а Takecraft собирает их на таймлайне. Можно сразу сохранить видео или изменить любую склейку вручную.</span><span class="en" lang="en">Turn a long recording into an episode and Shorts. AI picks the takes and Takecraft builds an editable timeline. Export a video straight away or fine-tune any cut yourself.</span></p><div class="actions">
+<a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/releases/latest/download/Takecraft-Mac-arm64.zip" class="primary" data-file="Takecraft-Mac-arm64.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="en" lang="en">Download for Mac</span><span class="ru" lang="ru">Скачать для Mac</span></a>
+<a href="#tour"><span class="en" lang="en">Explore the editor</span><span class="ru" lang="ru">Посмотреть редактор</span></a></div>
+<small><span class="en" lang="en">Free · Apple Silicon · macOS 14+ · ZIP</span><span class="ru" lang="ru">Бесплатно · Apple Silicon · macOS 14+ · ZIP</span></small>
+</div>
+<figure><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="plate" alt="Editable titles and timeline in Takecraft" data-ru-alt="Плашки и дорожки редактора Takecraft" width="1920" height="1200"><span aria-hidden="true">⤢</span></button></figure></section><section id="tour"><div class="book"><h2><span class="ru" lang="ru">От исходников до шортсов</span><span class="en" lang="en">From footage to Shorts</span></h2></div><p class="fine"><span class="ru" lang="ru">Скриншоты Takecraft на демонстрационном проекте. Нажмите на снимок, чтобы увеличить.</span><span class="en" lang="en">Takecraft screenshots with a sample project. Click any image to zoom in.</span></p><div class="tour"><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="home" alt="Start with a recording" data-ru-alt="Начните с записи" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">01</span><span class="ru" lang="ru">Начните с записи</span><span class="en" lang="en">Start with a recording</span></h3><p><span class="ru" lang="ru">Перетащите исходники в окно. Для автоматического монтажа можно оставить задание пустым.</span><span class="en" lang="en">Drop your footage into Takecraft. You can leave the prompt blank for an automatic edit.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="import" alt="Set the brief" data-ru-alt="Задайте направление" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">02</span><span class="ru" lang="ru">Задайте направление</span><span class="en" lang="en">Set the brief</span></h3><p><span class="ru" lang="ru">Нужна определённая история? Напишите, что обязательно оставить. Выберите формат кадра и насколько плотно резать запись.</span><span class="en" lang="en">Have a story in mind? Type what to keep, choose a frame shape and set the pace of the edit.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="ai" alt="Choose your AI" data-ru-alt="Выберите нейросеть" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">03</span><span class="ru" lang="ru">Выберите нейросеть</span><span class="en" lang="en">Choose your AI</span></h3><p><span class="ru" lang="ru">Работайте на Mac, подключите Codex или Claude Code через MCP либо укажите свой API. Сменить подключение можно прямо из редактора.</span><span class="en" lang="en">Run locally on your Mac, connect Codex or Claude Code over MCP, or use your own API. Switch connections inside the editor.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="progress" alt="Watch the edit take shape" data-ru-alt="Следите за монтажом" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">04</span><span class="ru" lang="ru">Следите за монтажом</span><span class="en" lang="en">Watch the edit take shape</span></h3><p><span class="ru" lang="ru">Takecraft распознаёт речь и отмечает время каждой фразы. По ходу работы видно, когда ИИ выбирает дубли и когда программа собирает ролик.</span><span class="en" lang="en">Takecraft transcribes the recording and timestamps the lines. See when AI is choosing takes and when the app is assembling the cut.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="editor" alt="Review the timeline" data-ru-alt="Откройте монтаж" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">05</span><span class="ru" lang="ru">Откройте монтаж</span><span class="en" lang="en">Review the timeline</span></h3><p><span class="ru" lang="ru">Видео и звук лежат на отдельных дорожках. Передвиньте склейку, укоротите паузу или верните нужную часть исходника.</span><span class="en" lang="en">Video and audio have their own tracks. Move a cut, shorten a pause or restore part of the original recording.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="chat" alt="Bring back a detail" data-ru-alt="Верните пропущенную деталь" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">06</span><span class="ru" lang="ru">Верните пропущенную деталь</span><span class="en" lang="en">Bring back a detail</span></h3><p><span class="ru" lang="ru">Напишите в чате проекта «Верни шутку перед финалом». Вы увидите результат на том же таймлайне и сможете продолжить вручную.</span><span class="en" lang="en">Type “Bring back the joke before the ending” in project chat. See the change on the same timeline and keep editing by hand.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="plate" alt="Adjust your titles" data-ru-alt="Оформите титры" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">07</span><span class="ru" lang="ru">Оформите титры</span><span class="en" lang="en">Adjust your titles</span></h3><p><span class="ru" lang="ru">Имя гостя, тезис или список остаются отдельными элементами. Меняйте текст, размер, положение и время показа прямо в редакторе.</span><span class="en" lang="en">Names, key points and lists stay editable. Change the text, size, position and timing right in the editor.</span></p></article><article><button type="button" class="screen" aria-haspopup="dialog"><img data-shot="shorts" alt="Turn one episode into Shorts" data-ru-alt="Сделайте шортсы из выпуска" width="1920" height="1200"><span aria-hidden="true">⤢</span></button><h3><span class="num">08</span><span class="ru" lang="ru">Сделайте шортсы из выпуска</span><span class="en" lang="en">Turn one episode into Shorts</span></h3><p><span class="ru" lang="ru">Попросите ИИ найти самостоятельные фрагменты в длинной записи. Сравните варианты, посмотрите вертикальный кадр 9∶16 и выберите, что сохранить.</span><span class="en" lang="en">Ask AI to find self-contained moments in a long recording. Compare the picks, preview the vertical 9∶16 framing and choose which clips to save.</span></p></article></div></section><dialog id="zoom"><form method="dialog"><button aria-label="Close" data-ru-label="Закрыть">×</button></form><img alt=""></dialog><section id="example">
+<div class="book"><h2><span class="en" lang="en">Describe the edit in your own words</span><span class="ru" lang="ru">Попросите своими словами</span></h2></div>
+<div class="demo" id="scene">
+<div><span class="caption"><span class="en" lang="en">Your prompt</span><span class="ru" lang="ru">Пример задания</span></span><blockquote><span class="en" lang="en">“Cut the false start. Keep the story about the sunrise.”</span><span class="ru" lang="ru">«Убери неудачное начало. Оставь историю про рассвет».</span></blockquote></div>
+<div><span class="caption" id="variant"><span class="en" lang="en">Original take</span><span class="ru" lang="ru">Исходная фраза</span></span>
+<p class="phrase" id="line" aria-live="polite"><span class="cut"><span class="en" lang="en">We left at five… Wait, let me start over. </span><span class="ru" lang="ru">Мы вышли в пять… Нет, давай заново. </span></span><span class="en" lang="en">We set out before dawn and watched the sunrise from the summit.</span><span class="ru" lang="ru">Мы вышли ещё затемно и встретили рассвет на вершине.</span></p>
+<div class="stage" aria-hidden="true"><span class="extra"></span><span class="chunk"></span><span class="last"></span></div>
+<div class="notes"><span class="caption" style="margin:0"><span class="en" lang="en">Sample transcript</span><span class="ru" lang="ru">Пример по расшифровке</span></span><button aria-controls="line" id="toggle"><span class="en" lang="en">Cut the first take</span><span class="ru" lang="ru">Убрать первый дубль</span></button></div>
+</div></div>
+<div class="cols">
+<div><h3><span class="en" lang="en">Fewer manual cuts</span><span class="ru" lang="ru">Меньше ручной работы</span></h3><p><span class="en" lang="en">Describe the story you want to tell. AI finds repeated lines and assembles a first cut directly on the timeline.</span><span class="ru" lang="ru">Объясните, какую историю хотите рассказать. ИИ найдёт повторы и соберёт черновик прямо на таймлайне.</span></p></div>
+<div><h3><span class="en" lang="en">Bring back a line</span><span class="ru" lang="ru">Верните нужную реплику</span></h3><p><span class="en" lang="en">Listen to the cut, restore a phrase or ask for changes in chat. Review the suggestion before applying it.</span><span class="ru" lang="ru">Верните удалённые слова или уточните задачу в чате. Проверьте предложение ИИ перед применением.</span></p></div>
+<div><h3><span class="en" lang="en">Export your edit</span><span class="ru" lang="ru">Сохраните выпуск</span></h3><p><span class="en" lang="en">Save an MP4, turn a highlight into a vertical short or continue in Premiere with XML.</span><span class="ru" lang="ru">Сделайте MP4, выберите фрагмент для вертикального ролика или передайте монтаж в Premiere через XML.</span></p></div>
+</div>
+<div class="measure" id="tokens"><div><h3><span class="ru" lang="ru">На чём вы экономите время</span><span class="en" lang="en">Where you save time</span></h3><p><span class="ru" lang="ru">Допустим, вы шесть раз записали вступление. Обычно приходится искать границы каждого дубля и сдвигать оставшиеся клипы. В Takecraft нейросеть может выбрать последний дубль, а редактор сам подрежет видео и связанный звук по меткам времени.</span><span class="en" lang="en">Say you recorded an intro six times. Finding every restart, cutting out false starts and closing gaps takes time. In Takecraft, AI can pick the last take and the editor trims the video and linked audio using timestamps.</span></p></div><div><h3><span class="ru" lang="ru">Почему ИИ тратит меньше токенов</span><span class="en" lang="en">How shorter instructions save tokens</span></h3><p><span class="ru" lang="ru">Токены — это части текста, которыми нейросеть обменивается с программой. У каждой фразы есть номер. Вместо пяти отдельных команд ИИ может указать один диапазон фраз. В нашем примере объём команд уменьшился со <strong>105 до 31 токена</strong>.</span><span class="en" lang="en">Tokens are pieces of text exchanged with the AI. Each line has an ID, so the AI can send a single range of IDs instead of five separate edit instructions. In our example the instructions went from <strong>105 to 31 tokens</strong>.</span></p></div><small><span class="ru" lang="ru">Измерили только команды для одного и того же монтажа с токенизатором o200k_base. Расшифровка, задание и другие сообщения считаются отдельно. Общий расход зависит от записи и нейросети.</span><span class="en" lang="en">We counted just the edit instructions for the same result using o200k_base. The transcript, brief and other messages are separate. Total usage depends on the recording and the model.</span></small></div></section><section id="install">
+<div class="book"><h2><span class="en" lang="en">Get started on Mac</span><span class="ru" lang="ru">Первый запуск на Mac</span></h2><a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/blob/main/START_HERE_en.md" class="guide"><span class="en" lang="en">Full setup guide ↗</span><span class="ru" lang="ru">Подробная инструкция ↗</span></a></div>
+<div class="cols">
+<div><h3><span class="num">01</span><span class="en" lang="en">Download the archive</span><span class="ru" lang="ru">Скачайте архив</span></h3><p><span class="en" lang="en">In the Apple menu, open About This Mac. Check for an Apple chip and macOS 14 or later. </span><span class="ru" lang="ru">Проверьте в меню Apple → «Об этом Mac», что у вас чип Apple и macOS 14 или новее. </span><a data-file="Takecraft-Mac-arm64.zip" href="https://github.com/vadimkushnir04-crypto/takecraft-mac/releases/latest/download/Takecraft-Mac-arm64.zip"><span class="en" lang="en">Download the ZIP</span><span class="ru" lang="ru">Скачайте ZIP</span></a><span class="en" lang="en"> and double-click to open it.</span><span class="ru" lang="ru"> и откройте его двойным щелчком.</span></p></div>
+<div><h3><span class="num">02</span><span class="en" lang="en">Install Takecraft</span><span class="ru" lang="ru">Установите Takecraft</span></h3><p><span class="en" lang="en">Drag Takecraft.app to Applications and open it there. If macOS displays a warning, </span><span class="ru" lang="ru">Перетащите Takecraft.app в «Программы» и откройте оттуда. Если macOS покажет предупреждение, </span><a href="#apple" id="warn"><span class="en" lang="en">check the file first</span><span class="ru" lang="ru">сначала проверьте файл</span></a>.</p></div>
+<div><h3><span class="num">03</span><span class="en" lang="en">Choose a model</span><span class="ru" lang="ru">Выберите модель</span></h3><p><span class="en" lang="en">For local editing choose On This Mac. Download models separately. Try a short recording with two takes first.</span><span class="ru" lang="ru">Для локальной работы выберите «На этом Mac». Модели загружаются отдельно. Для первой пробы хватит короткого видео с двумя дублями.</span></p></div>
+</div></section>
+<section class="faq" id="faq"><h2><span class="en" lang="en">Common questions</span><span class="ru" lang="ru">Частые вопросы</span></h2>
+<div>
+<details><summary><span class="en" lang="en">How do I change the language?</span><span class="ru" lang="ru">Как переключить язык?</span></summary><p><span class="en" lang="en">Takecraft starts in Russian on a Russian-language Mac and in English otherwise. In the Mac menu bar, open Language (Язык), choose English or Русский, then restart the app. Speech recognition has its own language setting. The switch at the top of this page only changes the website.</span><span class="ru" lang="ru">При первом запуске Takecraft откроется на русском, если язык системы русский, в остальных случаях — на английском. В строке меню Mac откройте «Язык» (Language), выберите «Русский» или «English» и перезапустите приложение. Язык распознавания речи задаётся отдельно. Переключатель вверху страницы меняет только язык сайта.</span></p></details><details id="apple"><summary><span class="en" lang="en">Why does macOS show a developer warning?</span><span class="ru" lang="ru">Почему Mac предупреждает о разработчике?</span></summary><p><span class="en" lang="en">This build has not been notarized by Apple. Only download it from the official </span><span class="ru" lang="ru">Эта сборка пока без нотариализации Apple. Загружайте её только со </span><a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/releases/latest"><span class="en" lang="en">release page</span><span class="ru" lang="ru">страницы выпуска</span></a><span class="en" lang="en">. Compare the archive’s SHA-256 with the published </span><span class="ru" lang="ru">. Сверьте SHA-256 архива с </span><a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/releases/latest/download/SHA256SUMS.txt" data-file="SHA256SUMS.txt"><span class="en" lang="en">checksum</span><span class="ru" lang="ru">контрольной суммой</span></a><span class="en" lang="en">. If the values differ or you are unsure, do not open the file. </span><span class="ru" lang="ru">. Если есть сомнения или суммы расходятся, не запускайте файл. </span><a href="https://support.apple.com/en-us/102445"><span class="en" lang="en">Apple’s guidance ↗</span><span class="ru" lang="ru">Рекомендации Apple ↗</span></a></p></details>
+<details><summary><span class="en" lang="en">Do I need a subscription?</span><span class="ru" lang="ru">Нужна ли подписка?</span></summary><p><span class="en" lang="en">Takecraft is free. Local editing does not require a paid API key. External services may charge for their use.</span><span class="ru" lang="ru">Takecraft бесплатен. Для локального монтажа платный ключ не требуется. Если вы выберете внешний сервис, он может брать плату по своему тарифу.</span></p></details>
+<details><summary><span class="ru" lang="ru">Когда нужен интернет и куда уходят данные?</span><span class="en" lang="en">When do I need internet? Where does my data go?</span></summary><p><span class="ru" lang="ru"><b>На Mac.</b> Интернет нужен, чтобы скачать нейросети. После загрузки в полностью локальном режиме исходники и расшифровка остаются на Mac. Монтировать можно без интернета.<br><br><b>В облаке.</b> Если вы подключили облачную нейросеть через Codex, Claude Code или удалённый API, для работы нужен интернет. Задание, текст записи и данные о монтаже могут передаваться выбранному сервису. Учитывайте это при работе с частными записями.</span><span class="en" lang="en"><b>On your Mac.</b> You need internet to download models. Once installed, a fully local setup works offline and keeps footage and transcripts on your Mac.<br><br><b>In the cloud.</b> Using a cloud model through Codex, Claude Code or a remote API requires internet. Your brief, transcript and edit information may go to that service. Consider this before working with private recordings.</span></p></details><details><summary><span class="ru" lang="ru">Как подключить Codex, Claude Code, LM Studio или Ollama?</span><span class="en" lang="en">How do I connect Codex, Claude Code, LM Studio or Ollama?</span></summary><p><span class="ru" lang="ru">Нажмите индикатор нейросети. В разделе «Через MCP» выберите Codex, Claude Code или другой совместимый клиент. Для LM Studio или Ollama запустите локальный сервер, выберите «Свой API», укажите адрес и нейросеть, затем проверьте подключение.</span><span class="en" lang="en">Click the AI indicator. Choose Via MCP for Codex, Claude Code or another compatible client. For LM Studio or Ollama, start your local server, choose Custom API, select the address and model, then test the connection.</span></p></details><details><summary><span class="ru" lang="ru">Есть версия для Windows?</span><span class="en" lang="en">Is there a Windows version?</span></summary><p><span class="ru" lang="ru">Версия для Windows в разработке. Сейчас доступна версия для Mac с чипом Apple Silicon.</span><span class="en" lang="en">The Windows version is in development. Takecraft is currently available for Apple silicon Macs.</span></p></details><details><summary><span class="ru" lang="ru">Куда отправить пожелание или сообщить об ошибке?</span><span class="en" lang="en">How can I suggest a feature or report a bug?</span></summary><p><span class="ru" lang="ru">Takecraft активно развивается. Опишите в <a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/issues">GitHub Issues</a>, что вы делали, чего ожидали и что получилось. Уберите из примеров личные данные и материалы клиентов.</span><span class="en" lang="en">Takecraft is in active development. Tell us what you tried, what you expected and what happened in <a href="https://github.com/vadimkushnir04-crypto/takecraft-mac/issues">GitHub Issues</a>. Leave out personal and client information.</span></p></details></div></section>
+</main><footer><a class="brand" href="#top">Takecraft</a><a href="https://github.com/vadimkushnir04-crypto/takecraft-mac" id="about"><span class="en" lang="en">About and licenses ↗</span><span class="ru" lang="ru">О проекте и лицензиях ↗</span></a><a href="#top"><span class="en" lang="en">Back to top ↑</span><span class="ru" lang="ru">Наверх ↑</span></a></footer>
+</div>
+<script>
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s)
+const langLinks=all('.languages a')
+const files=all('[data-file]')
+const metadata=one('meta[name=description]')
+const titleEN=document.title, descriptionEN=metadata.content
+const repo=one('a.repo')
+if(location.hostname.endsWith('.github.io')){
+  const owner=location.hostname.split('.')[0],project=location.pathname.split('/')[1]
+  if(/^[a-z0-9-]+$/i.test(owner)&&/^[a-z0-9_.-]+$/i.test(project)){
+    const old=repo.href
+    for(const a of all('a')) if(a.getAttribute('href').startsWith(old)) a.href=a.href.replace(old,'https://github.com/'+owner+'/'+project)
+  }
+}
+const local=location.protocol==='file:'
+if(local) for(const a of files)a.href='../02 — Release/'+a.dataset.file
+function syncDemo(){
+ const ru=root.lang==='ru', edited=one('#scene').classList.contains('result')
+ one('#variant').textContent=edited?(ru?'После монтажа':'After editing'):(ru?'Исходная фраза':'Original take')
+ one('#toggle').textContent=edited?(ru?'Вернуть первый дубль':'Restore the first take'):(ru?'Убрать первый дубль':'Cut the first take')
+}
+function applyLanguage(lang,remember){
+ root.lang=lang
+ const ru=lang==='ru'
+ document.title=ru?'Takecraft — видеомонтаж с ИИ для Mac':titleEN
+ metadata.content=ru?'Бесплатный редактор разговорных видео для Mac. Разберите дубли, верните нужные фразы и сохраните выпуск в MP4 или продолжите монтаж в Premiere.':descriptionEN
+ for(const a of langLinks){
+   if(a.lang===lang)a.setAttribute('aria-current','true')
+   else a.removeAttribute('aria-current')
+ }
+ for(const a of all('.guide'))a.href=(local?'':repo.href+'/blob/main/')+'START_HERE_'+lang+'.md'
+ one('#about').href=local?(ru?'README_ru.md':'README.md'):repo.href+(ru?'/blob/main/README_ru.md':'')
+ one('a[href^="https://support.apple.com/"]').href='https://support.apple.com/'+(ru?'ru-ru':'en-us')+'/102445'
+ for(const el of all('[data-ru-label]')){
+   el.dataset.enLabel ||= el.getAttribute('aria-label')
+   el.setAttribute('aria-label',ru?el.dataset.ruLabel:el.dataset.enLabel)
+ }
+ for(const el of all('[data-ru-alt]')){
+   el.dataset.enAlt ||= el.alt
+   el.alt=ru?el.dataset.ruAlt:el.dataset.enAlt
+ }
+ for(const image of all('[data-shot]'))image.src='shot-'+lang+'-'+image.dataset.shot+'.png'
+ if(remember){try{localStorage.setItem(languageKey,lang)}catch{}}
+ syncDemo()
+}
+for(const link of langLinks)link.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return
+ event.preventDefault()
+ applyLanguage(link.lang,true)
+ const next=new URL(location.href)
+ next.searchParams.set('lang',link.lang)
+ try{history.replaceState(null,'',next)}catch{}
+})
+const zoom=one('#zoom'),big=one('#zoom img')
+for(const btn of all('.screen'))btn.onclick=()=>{const image=btn.querySelector('img');big.src=image.src;big.alt=image.alt;zoom.showModal()}
+zoom.onclick=()=>zoom.close()
+one('#toggle').onclick=()=>{one('#scene').classList.toggle('result');syncDemo()}
+applyLanguage(root.lang,validLanguage(requested))
+all('.stage span').forEach((el,j)=>{
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ s.setAttribute('viewBox','0 0 168 56');s.setAttribute('preserveAspectRatio','none')
+ for(let n=0;n<40;n++){
+   const k=n+j*39,h=2+Math.floor(Math.abs(Math.cos(k*.16)*Math.sin(k*41.7)*31)+Math.abs(Math.sin(k*1.35)*10))
+   const bar=document.createElementNS(s.namespaceURI,'rect')
+   for(const [a,v] of Object.entries({x:4+n*4,width:2.1,y:28-h/2,height:h,rx:1,fill:'#2b2c26'}))bar.setAttribute(a,v)
+   s.appendChild(bar)
+ }el.appendChild(s)
+})
+one('#warn').addEventListener('click',()=>one('#apple').open=true)
+if(location.hash==='#apple')one('#apple').open=true
+</script>
+</body></html>
